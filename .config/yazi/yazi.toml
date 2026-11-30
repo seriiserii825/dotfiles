@@ -76,6 +76,8 @@ rules = [
 	# Media
 	{ mime = "audio/*", use = ["listen", "reveal"] },
 	{ mime = "video/*", use = ["play", "reveal"] },
+	# AVI by extension (old AVIs are often detected as application/x-riff / octet-stream)
+	{ url = "*.{avi,AVI}", use = ["play", "reveal"] },
 	# PDF
 	{ mime = "application/pdf", use = ["pdf", "open", "reveal"] },
 	# Office (xlsx/docx are zip inside — must go before Archive)

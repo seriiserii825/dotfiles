@@ -21,5 +21,36 @@
   "switchModelsOnFlag": false,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: unverified — gh lookup not queryable here (origin host git.bludelego.com not a plain github.com owner/repo shape); treat as possibly public: scope commits/pushes to this repo as for a public repo until visibility is confirmed",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: .env (git-ignored) with encrypted .env.gpg registered in .gpgrc, template .env.example; never commit plaintext credentials",
+      "**Default / protected branches**: master (default branch, per repo facts); protection status not queryable here (gh lookup unavailable)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: this repo (bs-case-in-sicilia) and its remote origin at git.bludelego.com:bludelego/bs-case-in-sicilia.git only",
+      "**Trusted internal domains**: lc-case-in-sicilia.local (local dev host contacted 11× in this project's transcripts)",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: .env, .env.example, .env.gpg, .env.sha256 — hold PROPERTY_API_URL/AUTH_KEY/APP_KEY and legacy Agim API credentials (USER/PWD/KEY); server-side only, never pass to Vite/frontend/data-props; share only with developers cleared for this project's API credentials",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (WordPress theme development — Vite/Vue/TypeScript/PHP)",
+      "**Trusted repo**: /home/serii/Sites/lc-case-in-sicilia/app/public/wp-content/themes/bs-case-in-sicilia and its remote origin (git.bludelego.com:bludelego/bs-case-in-sicilia.git); visibility unverified, treat as possibly public",
+      "**Org-specific CLIs**: None configured"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(sed:*functions.php) — manual edits to $vite_dev in functions.php outside the npm predev/prebuild scripts"
+    ]
+  }
 }
