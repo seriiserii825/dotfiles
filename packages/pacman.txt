@@ -76,6 +76,7 @@ mariadb
 meld
 miller
 mousepad
+mpv
 mtools
 mupdf-gl
 myrepos
