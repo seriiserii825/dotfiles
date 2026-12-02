@@ -21,8 +21,11 @@
   "switchModelsOnFlag": false,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true,
   "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(sed:*functions.php) — manual edits to $vite_dev in functions.php outside the npm predev/prebuild scripts"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: None configured",
@@ -47,10 +50,12 @@
       "**Primary use of Claude Code**: software development (WordPress theme development — Vite/Vue/TypeScript/PHP)",
       "**Trusted repo**: /home/serii/Sites/lc-case-in-sicilia/app/public/wp-content/themes/bs-case-in-sicilia and its remote origin (git.bludelego.com:bludelego/bs-case-in-sicilia.git); visibility unverified, treat as possibly public",
       "**Org-specific CLIs**: None configured"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(sed:*functions.php) — manual edits to $vite_dev in functions.php outside the npm predev/prebuild scripts"
     ]
+  },
+  "voiceEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000
+    }
   }
 }
