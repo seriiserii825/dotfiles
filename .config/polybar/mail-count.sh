@@ -7,6 +7,7 @@
 #   mail-count.sh          # print widget text
 #   mail-count.sh check    # restart mailnag (full re-sync of all accounts), show result in a notification
 #   mail-count.sh click    # start mailnag if it is down, otherwise focus/open aerc
+#   mail-count.sh list     # notification: unread mails grouped by account
 
 SERVICE=(mailnag.MailnagService /mailnag/MailnagService mailnag.MailnagService)
 
@@ -35,6 +36,24 @@ case "${1:-}" in
     else
       notify-send -r "$nid" -t 5000 -u critical -a mailnag "Mail" "mailnag is not responding"
     fi
+    exit 0
+    ;;
+  list)
+    # Which unread mails mailnag sees, grouped by account (for the "4 — but where?" case).
+    json=$(busctl --user --json=short call "${SERVICE[@]}" GetMails 2>/dev/null) || {
+      notify-send -t 5000 -u critical -a mailnag "Mail" "mailnag is not responding"
+      exit 0
+    }
+    body=$(jq -r '
+      .data[0]
+      | map({acc: .account_name.data,
+             from: (if (.sender_name.data // "") != "" then .sender_name.data else .sender_addr.data end),
+             subj: .subject.data,
+             t: (.datetime.data | localtime | strftime("%d.%m %H:%M"))})
+      | group_by(.acc)
+      | map("<b>\(.[0].acc) (\(length))</b>\n" + (map("  \(.t)  \(.from): \(.subj)") | join("\n")))
+      | join("\n\n")' <<<"$json" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/&lt;\(\/\?b\)&gt;/<\1>/g')
+    notify-send -t 15000 -a mailnag "Unread mail" "${body:-No unread mail}"
     exit 0
     ;;
   click)
