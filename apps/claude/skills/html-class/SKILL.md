@@ -17,7 +17,10 @@ description: Use when the user invokes /html-class with a screenshot (image) of 
    Если пользователь в аргументах дал контекст (проект, соседние блоки,
    соглашение именования — BEM, camelCase) — учесть его.
 3. Предложить **5–7 вариантов** имени класса:
-   - 1 или 2 слова, английский, `kebab-case` (`product-card`, `hero`, `price-box`);
+   - английский, `kebab-case`;
+   - **обязательно оба типа**: 2–3 варианта из **одного слова** (`hero`, `map`,
+     `contacts`, `pricing`, `testimonials`) и 3–4 варианта из двух слов
+     (`product-card`, `price-box`) — не только двухсловные;
    - по смыслу/назначению блока, а не по внешнему виду
      (`promo-banner`, а не `red-box`);
    - без общих пустых слов (`block`, `wrapper`, `container`, `item`) как
@@ -36,6 +39,8 @@ description: Use when the user invokes /html-class with a screenshot (image) of 
 
 1. product-card   — <пара слов, почему>
 2. goods-tile
+3. product        — одно слово
+4. tile           — одно слово
 ...
 
 Элементы: product-card__image, product-card__title, product-card__price
