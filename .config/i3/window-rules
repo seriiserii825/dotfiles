@@ -49,3 +49,17 @@ mode "resize" {
         bindsym Escape mode "default"
         bindsym $mod+r mode "default"
 }
+
+# responsive testing: float the focused window at a device size (width is what matters,
+# height includes Chrome's toolbar). Esc / Enter / $mod+Ctrl+r: tile it back.
+set $responsive "responsive: 1 phone 375 | 2 laptop 1366 | 3 desktop 1440 | Esc tile"
+bindsym $mod+Ctrl+r mode $responsive
+mode $responsive {
+        bindsym 1 floating enable, resize set width 375 px height 812 px, move position center
+        bindsym 2 floating enable, resize set width 1366 px height 768 px, move position center
+        bindsym 3 floating enable, resize set width 1440 px height 900 px, move position center
+
+        bindsym Escape floating disable, mode "default"
+        bindsym Return floating disable, mode "default"
+        bindsym $mod+Ctrl+r floating disable, mode "default"
+}
