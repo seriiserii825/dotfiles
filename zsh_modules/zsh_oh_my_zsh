@@ -33,3 +33,7 @@ zstyle ':omz:plugins:alias-finder' cheaper yes # disabled by default
 bindkey '^J' autosuggest-execute
 
 
+
+# Alt+. - insert last argument of the previous command (vi-mode doesn't bind it)
+bindkey -M viins '^[.' insert-last-word
+bindkey -M vicmd '^[.' insert-last-word
