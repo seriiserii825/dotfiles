@@ -16,6 +16,10 @@ alias search_emojji="google-chrome-stable https://search-emoji-pi.vercel.app/ru#
 # alias phpchecker='php /home/serii/Documents/php/PHP_CodeSniffer/bin/phpcs'
 alias check_php='find . -name "*.php" -exec php -l {} \; 2>&1 | grep -v "No syntax errors detected"'
 
+# grep: пропускать служебные папки при рекурсивном поиске (список oh-my-zsh + node_modules, vendor, dist)
+# без исключений: \grep -rn "text" vendor
+alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.venv,venv,node_modules,vendor,dist}'
+
 alias hg_home="ssh -i /home/serii/.ssh/id_ed25519_hostinger -p 2222 'node@72.62.93.126'"
 alias hg_office="ssh -i /home/serii/.ssh/id_ed25519_hostinger_office -p 2222 'node@72.62.93.126'"
 
