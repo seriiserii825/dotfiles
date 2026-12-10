@@ -74,7 +74,10 @@ function grmnl() {
   git rm --cached -f  --ignore-unmatch bun.lock
   git rm --cached -rf --ignore-unmatch .nuxt
 }
-alias rmt='rm twen* ipsum -rf'
+function rmt() {
+  # (N): no error if nothing matches twen*
+  rm -rf -- ipsum twen*(N)
+}
 alias i3conf="nvim ~/.config/i3/config"
 alias pacman_to_file='pacman -Qent > pkglist.txt'
 
