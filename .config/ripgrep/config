@@ -1,0 +1,5 @@
+# Папки, которые rg пропускает всегда, даже вне git-репозиториев.
+# Флаги -u/-uu/-uuu это не отключают, искать совсем везде: rg --no-config -uuu "text"
+--glob=!node_modules
+--glob=!vendor
+--glob=!dist

@@ -7,6 +7,7 @@ source ~/dotfiles/zsh_modules/zsh_yazi
 source ~/dotfiles/zsh_modules/zsh_zoxide
 source ~/dotfiles/zsh_modules/zsh_go
 source ~/dotfiles/zsh_modules/zsh_xclip
+source ~/dotfiles/zsh_modules/zsh_ripgrep
 source ~/dotfiles/zsh_modules/zsh_fzf
 source ~/dotfiles/zsh_modules/zsh_ffmpeg
 source ~/dotfiles/zsh_modules/zsh_mount
