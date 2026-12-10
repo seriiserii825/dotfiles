@@ -37,3 +37,13 @@ bindkey '^J' autosuggest-execute
 # Alt+. - insert last argument of the previous command (vi-mode doesn't bind it)
 bindkey -M viins '^[.' insert-last-word
 bindkey -M vicmd '^[.' insert-last-word
+
+# Alt+Enter - copy the command to the clipboard and run it
+# (Shift+Enter too: alacritty sends the same ESC+CR for it)
+copy-and-run() {
+  [[ -n "$BUFFER" ]] && print -rn -- "$BUFFER" | xclip -selection clipboard
+  zle accept-line
+}
+zle -N copy-and-run
+bindkey -M viins '^[^M' copy-and-run
+bindkey -M vicmd '^[^M' copy-and-run
