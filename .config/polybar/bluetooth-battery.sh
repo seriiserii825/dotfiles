@@ -1,6 +1,6 @@
 #!/bin/bash
 # Polybar: connected Bluetooth devices with battery level.
-# Prints nothing when no device is connected — polybar then hides the module.
+# Prints an empty line when no device is connected — polybar then hides the module.
 
 out=""
 while read -r _ mac _; do
@@ -20,5 +20,7 @@ while read -r _ mac _; do
     out="${out:+$out, }$entry"
 done < <(bluetoothctl devices Connected 2>/dev/null)
 
-[ -n "$out" ] && echo " $out"
+# Always print a line: with no output at all polybar keeps the previous text,
+# an empty line is what actually hides the module.
+if [ -n "$out" ]; then echo " $out"; else echo; fi
 exit 0
