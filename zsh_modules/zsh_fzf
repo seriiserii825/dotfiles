@@ -18,4 +18,8 @@ export FZF_DEFAULT_COMMAND="rg --files --follow --no-ignore-vcs --hidden \
   -g '!**/.mypy_cache/*' \
   -g '!**/.angular/*'"
 
+# регистр учитывается всегда: большая буква ищет только большую, маленькая — только маленькую
+# совпадения жёлтые и подчёркнутые, чтобы было видно и на цветных строках
+export FZF_DEFAULT_OPTS="+i --color=hl:yellow:underline,hl+:yellow:underline"
+
 alias f='nvim "$(fzf --preview "bat --color=always --style=numbers --line-range=:500 {}")"'
